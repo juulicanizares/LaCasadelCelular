@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>La Casa del Celular</title>
+  <link rel="icon" href="img/icono-negro.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600&family=Libre+Franklin:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+  <div class="franja-info">
+    <span>C.C. Cañaveral, piso 2, local 228</span>
+    <a href="https://wa.me/573171366565" target="_blank" rel="noopener">WhatsApp 317 1366565</a>
+  </div>
+
+  <header class="encabezado">
+    <a class="marca" href="#">
+      <img src="img/logo-horizontal-negro.png" alt="La Casa del Celular">
+    </a>
+    <button id="botonCarrito" class="boton-carrito">Carrito (<span id="contadorCarrito">0</span>)</button>
+  </header>
+
+  <!-- Portada: buscador a la izquierda y foto del local a la derecha -->
+  <section class="portada">
+    <div class="portada-buscador">
+      <h2>¿Qué estás buscando?</h2>
+
+      <div class="buscador-campos">
+        <label>Categoría
+          <select id="filtroCategoria">
+            <option value="Todos">Todos los productos</option>
+            <option value="Fundas">Fundas</option>
+            <option value="Celulares">Celulares</option>
+            <option value="Accesorios">Accesorios</option>
+          </select>
+        </label>
+
+        <div id="grupoFundas" class="grupo-filtros" hidden>
+          <label>Marca del celular
+            <select id="filtroMarcaFundas">
+              <option value="Todas">Todas</option>
+              <option value="Apple">Apple</option>
+              <option value="Samsung">Samsung</option>
+            </select>
+          </label>
+          <label>Modelo
+            <select id="filtroModelo"></select>
+          </label>
+          <label>Tipo de funda
+            <select id="filtroTipoFunda">
+              <option value="Todos">Todos</option>
+              <option value="Con diseño">Con diseño</option>
+              <option value="Lisas">Lisas</option>
+              <option value="Transparentes">Transparentes</option>
+            </select>
+          </label>
+        </div>
+
+        <div id="grupoCelulares" class="grupo-filtros" hidden>
+          <label>Tipo de celular
+            <select id="filtroMarcaCelulares">
+              <option value="Todos">Todos</option>
+              <option value="Apple">Apple</option>
+              <option value="Samsung">Samsung</option>
+            </select>
+          </label>
+        </div>
+
+        <div id="grupoAccesorios" class="grupo-filtros" hidden>
+          <label>Tipo de accesorio
+            <select id="filtroTipoAccesorio">
+              <option value="Todos">Todos</option>
+              <option value="Bafles">Bafles</option>
+              <option value="Audífonos">Audífonos</option>
+              <option value="Cargadores">Cargadores</option>
+              <option value="Cubos">Cubos</option>
+              <option value="Micrófonos">Micrófonos</option>
+              <option value="Trípodes">Trípodes</option>
+              <option value="Aros de luz">Aros de luz</option>
+            </select>
+          </label>
+        </div>
+
+        <label>Ordenar por
+          <select id="filtroOrden">
+            <option value="nuevo">Más nuevo</option>
+            <option value="menor">Precio menor a mayor</option>
+            <option value="mayor">Precio mayor a menor</option>
+          </select>
+        </label>
+      </div>
+    </div>
+  </section>
+
+  <main>
+    <p id="resumen" class="resumen"></p>
+    <div id="catalogo" class="catalogo"></div>
+    <button id="botonVerMas" class="boton-ver-mas">Ver más productos</button>
+  </main>
+
+  <footer class="pie">
+    <img class="pie-logo" src="img/logo-blanco.png" alt="La Casa del Celular">
+    <div class="pie-datos">
+      <h2>Visítanos</h2>
+      <p>C.C. Cañaveral, piso 2, local 228</p>
+      <p><a href="https://wa.me/573171366565" target="_blank" rel="noopener">WhatsApp 317 1366565</a></p>
+    </div>
+  </footer>
+
+  <a class="whatsapp-flotante" href="https://wa.me/573171366565" target="_blank" rel="noopener">Escríbenos por WhatsApp</a>
+
+  <aside id="panelCarrito" class="panel-carrito">
+    <div class="panel-cabecera">
+      <h2>Tu carrito</h2>
+      <button id="cerrarCarrito" class="boton-cerrar" aria-label="Cerrar carrito">Cerrar</button>
+    </div>
+    <div id="itemsCarrito" class="items-carrito"></div>
+    <p class="total">Total: <strong id="totalCarrito">$0</strong></p>
+    <button id="botonPedido" class="boton-pedido">Hacer pedido por WhatsApp</button>
+    <button id="botonVaciar" class="boton-vaciar">Vaciar carrito</button>
+  </aside>
+
+  <script src="app.js"></script>
+</body>
+</html>

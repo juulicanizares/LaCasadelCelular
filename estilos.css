@@ -1,0 +1,149 @@
+/* Paleta: blanco, grises y negro */
+:root {
+  --blanco: #FFFFFF;
+  --humo: #F5F5F5;
+  --linea: #E2E2E2;
+  --gris: #6B6B6B;
+  --grafito: #333333;
+  --negro: #000000;
+  --fuente-titulos: "Jost", "Century Gothic", Arial, sans-serif;
+  --fuente-texto: "Libre Franklin", Arial, sans-serif;
+}
+
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+
+body {
+  margin: 0;
+  background: var(--blanco);
+  color: var(--grafito);
+  font-family: var(--fuente-texto);
+  line-height: 1.5;
+}
+
+h1, h2, h3 { font-family: var(--fuente-titulos); font-weight: 500; margin: 0; color: var(--negro); }
+a { color: inherit; }
+button, select { font: inherit; }
+button:focus-visible, select:focus-visible, a:focus-visible { outline: 3px solid var(--grafito); outline-offset: 2px; }
+
+/* Franja superior con dirección y WhatsApp */
+.franja-info {
+  display: flex; justify-content: space-between; flex-wrap: wrap; gap: 4px 20px;
+  padding: 8px 24px; background: var(--negro); color: var(--linea); font-size: 0.85rem;
+}
+.franja-info a { text-decoration: none; }
+.franja-info a:hover { text-decoration: underline; }
+
+/* Encabezado con el logo */
+.encabezado {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 12px 24px; background: var(--blanco); border-bottom: 1px solid var(--linea);
+  position: sticky; top: 0; z-index: 5;
+}
+.marca img { display: block; height: 50px; width: auto; }
+.boton-carrito {
+  background: var(--blanco); color: var(--negro); border: 1px solid var(--negro);
+  padding: 9px 18px; border-radius: 2px; font-weight: 600; cursor: pointer;
+}
+.boton-carrito:hover { background: var(--negro); color: var(--blanco); }
+
+/* Portada: buscador y foto del local */
+.portada { display: grid; grid-template-columns: 1fr; background: var(--humo); }
+.portada-buscador { padding: 40px 24px 44px; }
+.portada-buscador h2 { font-size: clamp(2rem, 4.5vw, 3rem); line-height: 1.1; letter-spacing: -0.01em; }
+.portada-texto { margin: 12px 0 24px; max-width: 46ch; color: var(--gris); }
+.portada-foto { width: 100%; height: 240px; object-fit: cover; display: block; }
+
+.buscador-campos { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 14px; }
+.grupo-filtros { display: contents; }
+.buscador-campos label { display: flex; flex-direction: column; gap: 5px; font-weight: 600; font-size: 0.9rem; color: var(--negro); }
+.buscador-campos select {
+  padding: 11px 10px; border: 1px solid #C9C9C9; border-radius: 2px;
+  background: var(--blanco); color: var(--grafito); font-weight: 400;
+}
+
+@media (min-width: 880px) {
+  .portada { grid-template-columns: 1.1fr 1fr; }
+  .portada-buscador { padding: 56px 40px 56px 48px; align-self: center; }
+  .portada-foto { height: 100%; min-height: 420px; }
+}
+
+main { padding: 24px 24px 56px; max-width: 1200px; margin: 0 auto; }
+.resumen { color: var(--gris); font-size: 0.92rem; }
+
+/* Catálogo */
+.catalogo { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 20px; }
+.tarjeta { background: var(--blanco); border: 1px solid var(--linea); display: flex; flex-direction: column; }
+.tarjeta-imagen {
+  position: relative; aspect-ratio: 1 / 1; background: var(--humo);
+  display: flex; align-items: center; justify-content: center; text-align: center; padding: 12px;
+}
+/* Mientras no haya foto se ve el nombre; cuando la foto carga, la tapa */
+.texto-respaldo { font-family: var(--fuente-titulos); color: var(--gris); }
+.tarjeta-imagen img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.tarjeta-cuerpo { padding: 14px 14px 10px; display: flex; flex-direction: column; gap: 3px; flex: 1; }
+.tarjeta h3 { font-size: 1.02rem; }
+.modelo { font-size: 0.88rem; color: var(--gris); }
+.precios { margin-top: auto; padding-top: 8px; }
+.precios strong { font-family: var(--fuente-titulos); font-weight: 600; font-size: 1.15rem; color: var(--negro); }
+.boton-agregar {
+  margin: 0 14px 14px; padding: 10px; border: 1px solid var(--negro); border-radius: 2px;
+  background: var(--blanco); color: var(--negro); font-weight: 600; cursor: pointer;
+}
+.boton-agregar:hover { background: var(--negro); color: var(--blanco); }
+.boton-ver-mas {
+  display: block; margin: 32px auto 0; padding: 13px 34px; border: 0; border-radius: 2px;
+  background: var(--negro); color: var(--blanco); font-weight: 600; cursor: pointer;
+}
+.boton-ver-mas:hover { background: var(--grafito); }
+.vacio { grid-column: 1 / -1; padding: 30px 0; }
+
+/* Pie de página */
+.pie {
+  background: var(--negro); color: var(--linea); padding: 44px 24px;
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 28px 64px;
+}
+.pie-logo { height: 120px; width: auto; }
+.pie-datos h2 { color: var(--blanco); font-size: 1.4rem; margin-bottom: 8px; }
+.pie-datos p { margin: 2px 0; }
+.pie-datos a { text-decoration: underline; }
+
+/* Botón flotante de WhatsApp */
+.whatsapp-flotante {
+  position: fixed; right: 16px; bottom: 16px; z-index: 6;
+  background: var(--blanco); color: var(--negro); border: 1px solid var(--negro);
+  padding: 10px 16px; border-radius: 2px; font-weight: 600; font-size: 0.9rem;
+  text-decoration: none; box-shadow: 0 2px 8px rgba(0, 0, 0, 0.18);
+}
+.whatsapp-flotante:hover { background: var(--negro); color: var(--blanco); }
+
+/* Panel del carrito */
+.panel-carrito {
+  position: fixed; top: 0; right: 0; height: 100%; width: min(380px, 100%);
+  background: var(--blanco); border-left: 1px solid var(--linea); padding: 20px;
+  display: flex; flex-direction: column; z-index: 10;
+  transform: translateX(100%); transition: transform 0.25s ease;
+}
+.panel-carrito.abierto { transform: translateX(0); }
+.panel-cabecera { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+.boton-cerrar, .boton-vaciar { background: none; border: 0; color: var(--gris); cursor: pointer; text-decoration: underline; }
+.items-carrito { flex: 1; overflow-y: auto; }
+.item-carrito { border-bottom: 1px solid var(--linea); padding: 12px 0; }
+.item-carrito p { margin: 0; }
+.item-controles { display: flex; align-items: center; gap: 10px; margin-top: 8px; }
+.item-controles button {
+  width: 30px; height: 30px; border-radius: 2px; border: 1px solid var(--negro);
+  background: var(--blanco); color: var(--negro); cursor: pointer;
+}
+.item-controles button:hover { background: var(--negro); color: var(--blanco); }
+.total { font-size: 1.2rem; margin: 14px 0 8px; color: var(--negro); }
+.boton-pedido {
+  padding: 14px; border: 0; border-radius: 2px; background: var(--negro);
+  color: var(--blanco); font-weight: 600; cursor: pointer;
+}
+.boton-pedido:hover { background: var(--grafito); }
+.boton-vaciar { margin-top: 10px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .panel-carrito { transition: none; }
+}

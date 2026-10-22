@@ -1,0 +1,13 @@
+FOTOS DE LOS PRODUCTOS
+
+1. Guarda cada foto en su carpeta con el nombre exacto que aparece en app.js
+   (campo "imagen" de cada producto):
+     img/fundas/        lovely-star.jpg, luna.jpg, lavanda.jpg, negra.jpg, azul.jpg, transparente.jpg
+     img/celulares/     iphone-16-128gb.jpg, galaxy-a36-256gb.jpg, ...
+     img/accesorios/    bafle-bluetooth.jpg, tripode-celular.jpg, ...
+
+2. Para cambiar la foto de UN producto, cambia la ruta en su campo "imagen",
+   o agrega una foto especial en "imagenesEspeciales" (al lado de los datos en app.js).
+
+3. Recomendado: fotos cuadradas (por ejemplo 800 x 800 px) en formato JPG.
+   Si una foto no existe todavía, la tarjeta muestra el nombre del modelo.
