@@ -58,6 +58,7 @@ const imagenesEspeciales = {};
 
 let productos = [];
 let carrito = [];
+let favoritos = [];
 let productosVisibles = PRODUCTOS_POR_PAGINA;
 
 // Construye la lista completa de productos: fundas por modelo + otros
@@ -138,7 +139,13 @@ function llenarModelos() {
   document.getElementById("filtroModelo").innerHTML = html;
 }
 
+function normalizarBusqueda(texto) {
+  return texto.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+}
+
 function filtrarProductos() {
+  const terminos = normalizarBusqueda(document.getElementById("buscarProductoTexto").value)
+    .trim().split(/\s+/).filter(Boolean);
   const categoria = document.getElementById("filtroCategoria").value;
   const orden = document.getElementById("filtroOrden").value;
   const marcaFundas = document.getElementById("filtroMarcaFundas").value;
@@ -162,7 +169,8 @@ function filtrarProductos() {
     } else if (categoria === "Accesorios") {
       if (tipoAccesorio !== "Todos" && p.tipo !== tipoAccesorio) { continue; }
     }
-    resultado.push(p);
+    const contenido = normalizarBusqueda([p.nombre, p.modelo, p.marca, p.categoria, p.tipo].join(" "));
+    if (terminos.every(termino => contenido.includes(termino))) { resultado.push(p); }
   }
 
   if (orden === "menor") {
@@ -192,7 +200,12 @@ function crearTarjeta(producto) {
   html += '<span class="texto-respaldo">' + (producto.modelo !== "" ? producto.modelo : producto.nombre) + '</span>';
   html += '<img src="' + obtenerImagen(producto) + '" alt="' + producto.nombre + '" loading="lazy" onerror="this.remove()">';
   html += '</div>';
+  const guardado = favoritos.includes(producto.id);
+  html += '<button type="button" class="boton-favorito" data-favorito="' + producto.id
+    + '" aria-label="Guardar en favoritos: ' + producto.nombre + '" aria-pressed="' + guardado
+    + '">' + (guardado ? '♥' : '♡') + '</button>';
   html += '<div class="tarjeta-cuerpo">';
+  html += '<span class="tarjeta-categoria">' + producto.categoria + '</span>';
   html += '<h3>' + producto.nombre + '</h3>';
   if (producto.modelo !== "") {
     html += '<span class="modelo">Para ' + producto.modelo + '</span>';
@@ -232,7 +245,9 @@ function aplicarFiltros() {
 function cargarCarrito() {
   try {
     const guardado = localStorage.getItem("carritoCasaDelCelular");
-    carrito = guardado ? JSON.parse(guardado) : [];
+    const datos = guardado ? JSON.parse(guardado) : [];
+    carrito = Array.isArray(datos) ? datos.filter(item =>
+      item && buscarProducto(item.id) && Number.isSafeInteger(item.cantidad) && item.cantidad > 0) : [];
   } catch (error) {
     carrito = [];
   }
@@ -301,7 +316,7 @@ function dibujarCarrito() {
   }
 
   if (carrito.length === 0) {
-    html = '<p>Tu carrito está vacío. Elige tu modelo y agrega una funda.</p>';
+    html = '<p>Tu carrito está vacío. Explora el catálogo para agregar productos.</p>';
   }
 
   document.getElementById("itemsCarrito").innerHTML = html;
@@ -343,12 +358,65 @@ document.getElementById("botonVerMas").addEventListener("click", function() {
   dibujarCatalogo();
 });
 
-document.getElementById("botonCarrito").addEventListener("click", function() {
-  document.getElementById("panelCarrito").classList.add("abierto");
+const panelCarrito = document.getElementById("panelCarrito");
+document.getElementById("botonCarrito").addEventListener("click", () => panelCarrito.showModal());
+document.getElementById("cerrarCarrito").addEventListener("click", () => panelCarrito.close());
+
+const campoBusqueda = document.getElementById("buscarProductoTexto");
+campoBusqueda.addEventListener("input", aplicarFiltros);
+document.querySelectorAll("[data-categoria]").forEach(boton => {
+  boton.addEventListener("click", () => {
+    campoBusqueda.value = "";
+    document.getElementById("filtroCategoria").value = boton.dataset.categoria;
+    document.getElementById("filtroMarcaFundas").value = "Todas";
+    document.getElementById("filtroTipoFunda").value = "Todos";
+    document.getElementById("filtroMarcaCelulares").value = "Todos";
+    document.getElementById("filtroTipoAccesorio").value = boton.dataset.tipo || "Todos";
+    llenarModelos();
+    mostrarGrupos();
+    aplicarFiltros();
+    document.getElementById("tienda").scrollIntoView();
+  });
 });
-document.getElementById("cerrarCarrito").addEventListener("click", function() {
-  document.getElementById("panelCarrito").classList.remove("abierto");
+
+function dibujarFavoritos() {
+  const lista = favoritos.map(buscarProducto).filter(Boolean);
+  document.getElementById("contadorFavoritos").textContent = lista.length;
+  document.getElementById("favoritos").innerHTML = lista.length
+    ? lista.map(crearTarjeta).join("")
+    : '<p class="vacio">Guarda los productos que te gusten con el botón de corazón.</p>';
+}
+
+const vistaFavoritos = document.getElementById("vistaFavoritos");
+const botonFavoritos = document.getElementById("botonFavoritos");
+botonFavoritos.addEventListener("click", () => {
+  vistaFavoritos.hidden = !vistaFavoritos.hidden;
+  botonFavoritos.setAttribute("aria-expanded", String(!vistaFavoritos.hidden));
+  if (!vistaFavoritos.hidden) { document.getElementById("tituloFavoritos").focus(); }
 });
+
+document.querySelectorAll("#catalogo, #favoritos").forEach(contenedor => {
+  contenedor.addEventListener("click", evento => {
+    const boton = evento.target.closest("[data-favorito]");
+    if (!boton) { return; }
+    const id = Number(boton.dataset.favorito);
+    const agregar = !favoritos.includes(id);
+    favoritos = agregar ? [...favoritos, id] : favoritos.filter(favorito => favorito !== id);
+    try {
+      localStorage.setItem("favoritosCasaDelCelular", JSON.stringify(favoritos));
+    } catch {
+      // Los favoritos siguen disponibles durante la sesión.
+    }
+    const botonCatalogo = document.querySelector('#catalogo [data-favorito="' + id + '"]');
+    if (botonCatalogo) {
+      botonCatalogo.setAttribute("aria-pressed", String(agregar));
+      botonCatalogo.textContent = agregar ? "♥" : "♡";
+    }
+    dibujarFavoritos();
+    if (contenedor.id === "favoritos") { document.getElementById("tituloFavoritos").focus(); }
+  });
+});
+
 document.getElementById("botonVaciar").addEventListener("click", function() {
   carrito = [];
   guardarCarrito();
@@ -357,6 +425,13 @@ document.getElementById("botonVaciar").addEventListener("click", function() {
 document.getElementById("botonPedido").addEventListener("click", enviarPedido);
 
 crearProductos();
+try {
+  const guardados = JSON.parse(localStorage.getItem("favoritosCasaDelCelular"));
+  if (Array.isArray(guardados)) { favoritos = [...new Set(guardados)].filter(buscarProducto); }
+} catch {
+  favoritos = [];
+}
+dibujarFavoritos();
 cargarCarrito();
 mostrarGrupos();
 llenarModelos();
