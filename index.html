@@ -4,30 +4,55 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>La Casa del Celular</title>
-  <link rel="icon" href="img/icono-negro.png">
+  <link rel="icon" href="icono-negro.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600&family=Libre+Franklin:wght@400;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="estilos.css">
 </head>
-<body>
+<body id="inicio">
   <div class="franja-info">
     <span>C.C. Cañaveral, piso 2, local 228</span>
     <a href="https://wa.me/573171366565" target="_blank" rel="noopener">WhatsApp 317 1366565</a>
   </div>
 
   <header class="encabezado">
-    <a class="marca" href="#">
-      <img src="img/logo-horizontal-negro.png" alt="La Casa del Celular">
+    <a class="marca" href="#inicio">
+      <img src="logo-horizontal-negro.png" alt="La Casa del Celular">
     </a>
-    <button id="botonCarrito" class="boton-carrito">Carrito (<span id="contadorCarrito">0</span>)</button>
+    <nav class="acciones" aria-label="Tienda">
+      <a href="#tienda">Catálogo</a>
+      <button id="botonFavoritos" class="boton-carrito" aria-controls="vistaFavoritos" aria-expanded="false">♡ Favoritos <span id="contadorFavoritos">0</span></button>
+      <button id="botonCarrito" class="boton-carrito">Carrito <span id="contadorCarrito">0</span></button>
+    </nav>
   </header>
 
-  <!-- Portada: buscador a la izquierda y foto del local a la derecha -->
-  <section class="portada">
-    <div class="portada-buscador">
-      <h2>¿Qué estás buscando?</h2>
-
+  <main>
+    <section class="portada" aria-labelledby="tituloPortada">
+      <div class="portada-texto">
+        <h1 id="tituloPortada">Tecnología y accesorios premium para tu día a día</h1>
+        <p>Celulares, fundas, audio y carga en La Casa del Celular.</p>
+        <a class="enlace-portada" href="#tienda">Explorar catálogo <span aria-hidden="true">↗</span></a>
+      </div>
+    </section>
+    <section class="categorias" aria-labelledby="tituloCategorias">
+      <h2 id="tituloCategorias">Categorías destacadas</h2>
+      <div class="categorias-grid">
+        <button type="button" data-categoria="Celulares"><span aria-hidden="true">▯</span>Celulares</button>
+        <button type="button" data-categoria="Fundas"><span aria-hidden="true">▣</span>Fundas</button>
+        <button type="button" data-categoria="Accesorios" data-tipo="Bafles"><span aria-hidden="true">◉</span>Parlantes</button>
+        <button type="button" data-categoria="Accesorios" data-tipo="Cargadores"><span aria-hidden="true">ϟ</span>Cargadores</button>
+      </div>
+    </section>
+    <section id="vistaFavoritos" aria-labelledby="tituloFavoritos" hidden>
+      <h2 id="tituloFavoritos" tabindex="-1">Mis favoritos</h2>
+      <div id="favoritos" class="catalogo"></div>
+    </section>
+    <section id="tienda" aria-labelledby="tituloCatalogo">
+      <h2 id="tituloCatalogo">Catálogo</h2>
+      <label class="busqueda" for="buscarProductoTexto">Buscar en el catálogo
+        <input id="buscarProductoTexto" type="search" placeholder="Buscar celular, funda o accesorio">
+      </label>
       <div class="buscador-campos">
         <label>Categoría
           <select id="filtroCategoria">
@@ -92,17 +117,14 @@
           </select>
         </label>
       </div>
-    </div>
-  </section>
-
-  <main>
-    <p id="resumen" class="resumen"></p>
+    <p id="resumen" class="resumen" role="status"></p>
     <div id="catalogo" class="catalogo"></div>
     <button id="botonVerMas" class="boton-ver-mas">Ver más productos</button>
+    </section>
   </main>
 
   <footer class="pie">
-    <img class="pie-logo" src="img/logo-blanco.png" alt="La Casa del Celular">
+    <img class="pie-logo" src="logo-blanco.png" alt="La Casa del Celular">
     <div class="pie-datos">
       <h2>Visítanos</h2>
       <p>C.C. Cañaveral, piso 2, local 228</p>
@@ -112,16 +134,16 @@
 
   <a class="whatsapp-flotante" href="https://wa.me/573171366565" target="_blank" rel="noopener">Escríbenos por WhatsApp</a>
 
-  <aside id="panelCarrito" class="panel-carrito">
+  <dialog id="panelCarrito" class="panel-carrito" aria-labelledby="tituloCarrito">
     <div class="panel-cabecera">
-      <h2>Tu carrito</h2>
+      <h2 id="tituloCarrito">Tu carrito</h2>
       <button id="cerrarCarrito" class="boton-cerrar" aria-label="Cerrar carrito">Cerrar</button>
     </div>
     <div id="itemsCarrito" class="items-carrito"></div>
     <p class="total">Total: <strong id="totalCarrito">$0</strong></p>
     <button id="botonPedido" class="boton-pedido">Hacer pedido por WhatsApp</button>
     <button id="botonVaciar" class="boton-vaciar">Vaciar carrito</button>
-  </aside>
+  </dialog>
 
   <script src="app.js"></script>
 </body>
